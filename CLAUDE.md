@@ -49,6 +49,7 @@ Use the smallest relevant skill instead of reading the whole rule book:
 | A tracker/checklist/dashboard the user will USE (one interactive .html + unoStore persist) | `skills/deliverable-html/SKILL.md` |
 | Cloning/pushing/creating a repo (SSH-key origin + `~/unocoding/setup.sh`, never `gh`) | `skills/git/SKILL.md` |
 | Reaching a company machine (rig/server, e.g. ECAR70) via `unoai-jump` (write-enabled; `--read-only` for diagnostics) | `skills/machine-access/SKILL.md` |
+| A PCB / schematic / gerber / drill / footprint / DRC / autoroute task (KiCad, Freerouting) | `skills/unoai-kicad/SKILL.md` |
 | Importing/reusing shared code, or adding a dependency (build on `unolib`) | `skills/unolib/SKILL.md` |
 
 For a fast index without loading full detail, scan `quickref.md`.
