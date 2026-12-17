@@ -55,6 +55,7 @@ Use the smallest relevant skill instead of reading the whole rule book:
 | Reaching a company machine (rig/server, e.g. ECAR70) via `unoai-jump` (write-enabled; `--read-only` for diagnostics) | `skills/machine-access/SKILL.md` |
 | A PCB / schematic / gerber / drill / footprint / DRC / autoroute task (KiCad, Freerouting) | `skills/unoai-kicad/SKILL.md` |
 | Importing/reusing shared code, or adding a dependency (build on `unolib`) | `skills/unolib/SKILL.md` |
+| Building, shipping, or deploying; Python envs; diagnostics; discovering or running any company CLI (`unodeploy` + the `uno*` toolbox) | `skills/company-tools/SKILL.md` |
 | Generating a picture / `/image` / `unoai-image` | `skills/unoai-images/SKILL.md` |
 
 For a fast index without loading full detail, scan `quickref.md`.
