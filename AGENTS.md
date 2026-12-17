@@ -16,9 +16,12 @@ this repo and is loaded on demand through `skills/`.
   neither fits.
 - Default new reusable code to Rust and put shared logic in `unolib`. Python is
   for Python-bound UI, ML/tensor glue, and true one-off scripts.
-- Compile and deploy through the company build tool `unodeploy`
-  (`~/unodeploy/bin/unodeploy`) — never ad-hoc cargo/make/rsync deploy steps.
-  `build` compiles; `ship` builds, packages and delivers the bundle. A node
+- `unodeploy` (`~/unodeploy/bin/unodeploy`) is the company's system build/deploy
+  tool and the default compile and deploy path for every repo — never ad-hoc
+  cargo/make/rsync deploy steps. `build` compiles; `ship` builds, packages and
+  delivers the bundle. A repo unodeploy does not plan by default (not Rust or
+  Python, a monorepo, nested projects) gets a `.unodeploy.json`
+  (`build.command` / `build.stages`) instead of bypassing the tool. A node
   whose rollout is its own script runs that script after the tool's build.
 - Verify with the strongest practical signal and say what you ran. If the real
   proof needs hardware, fleet access, or a GPU you do not have, say so.
