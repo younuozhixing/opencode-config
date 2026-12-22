@@ -97,3 +97,62 @@ Check: the live version endpoint reports the expected commit hash and build.
 
 Evidence: 2026-12-22 runtime check of `unoai@34a12a0b` at `/unoai/api/version` and
 `unotoken@e400f9f` (release 2.64.59) at `/token/api/healthz`.
+
+## D7. A response cache must never store an error, and a retry must be able to bypass it
+
+A completion cache keyed by the prompt served a gateway-hiccup error banner (and a
+truncated model answer) back as the "answer" on every retry for the cache's 30-day
+TTL: the consumer rejected the malformed text, acknowledged nothing, and the queue
+head never moved. Never cache a completion whose child exited non-zero or whose text
+is the CLI's error banner. And give callers a way to skip the cache read on retry
+(here a `fresh` flag): a cached bad answer otherwise wedges the caller forever.
+
+Check: a fake CLI that exits non-zero or prints `API Error: …` leaves no cache entry
+(a repeat call is not `cached`); a `fresh: true` request bypasses a cached answer;
+the learner's completion call sends the fresh flag.
+
+Evidence: `unoai@0a8fc938`, `crates/unoai-workerd/src/complete.rs`,
+`crates/unoai-webd/src/worker.rs` (`complete_fresh`), tests
+`a_nonzero_exit_is_never_cached`, `an_api_error_banner_is_never_cached`,
+`a_fresh_request_bypasses_a_cached_answer`,
+`a_fresh_completion_asks_the_worker_to_skip_its_cache`.
+
+## D8. Decode subprocess output lossily and reap the child on every error path
+
+`read_to_string` rejects the whole buffer on one non-UTF-8 byte, so a single bad byte
+drops the entire answer (the caller retries the same input forever). Read bytes and
+decode with a lossy conversion. Likewise, a `try_wait` error path that returns early
+without `kill` + `wait` leaks a live child process.
+
+Check: a fake CLI printing an invalid UTF-8 byte between words still yields the
+readable text.
+
+Evidence: `unoai@c385192e`, `crates/unoai-workerd/src/complete.rs`, test
+`non_utf8_output_keeps_the_readable_text`.
+
+## D9. A reply without the expected field is a failure, not an empty success
+
+A JSON helper that maps transport errors or non-JSON bodies to `{}` silently turns a
+failed request into a "successful" reply; a caller that only checks for an `error`
+key then treats `{}` as an answer. Check for the field the success shape requires
+(`text`) and report a failure when it is absent.
+
+Check: a worker that answers `/complete` with 500 `{}` yields `ok:false` and an
+error naming the missing text.
+
+Evidence: `unoai@c385192e`, `crates/unoai-webd/src/worker.rs`, test
+`a_completion_without_text_is_a_failure`.
+
+## D10. Sync on leftover unpushed rows, not only on this pass's writes
+
+Gating a vault sync on "this pass promoted something" strands rows a previous sync
+failed to push (a network blip): a later pass that promotes nothing never retries
+the sync. Trigger the sync when this pass promoted rows OR any live row is still
+marked unpushed.
+
+Check: with one live unpushed row and `promoted = 0` the sync is required; with
+nothing promoted and nothing waiting it is not.
+
+Evidence: `unoai@c385192e`, `crates/unoai-webd/src/knowledgesync.rs` (`needs_sync`),
+`crates/unoai-webd/src/main.rs`, test
+`needs_sync_covers_rows_left_unpushed_by_a_failed_sync`.
