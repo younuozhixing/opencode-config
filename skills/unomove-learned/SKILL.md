@@ -16,6 +16,7 @@ not proof that a current checkout or deployed system is healthy.
 | Delayed measurements, replay, sensor calibration, fusion, planning verdicts, shared-memory recovery | [Robotics and messaging](references/robotics-messaging.md) |
 | Async cache invalidation, uncertain writes, capability catalogs, scheduling exclusion, inherited locks, stream settlement, capacity | [Platform and lifecycle](references/platform-lifecycle.md) |
 | Authentication recovery, external ledger writes, approval invalidation, extraction, calendar snapshots, monitor isolation, controls, demand rendering | [Applications and integrations](references/applications-integrations.md) |
+| Budgeted digests, transcript learners, utility-completion workers, gateway-owned catalogs, deploy verification | [Recent session lessons, December 2026](references/2026-12-lessons.md) |
 | Provenance, surveyed repositories, date window, coverage limits, or adding another lesson | [September 2026 evidence ledger](references/2026-09-evidence.md) |
 
 ## Apply a lesson

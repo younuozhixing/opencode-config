@@ -22,6 +22,7 @@ focused references, with source commits and falsifying checks:
 - [Robotics and messaging](skills/unomove-learned/references/robotics-messaging.md): replay transactions, invalid versus rejected input, asynchronous fusion, calibration, and transport lifecycle.
 - [Platform and lifecycle](skills/unomove-learned/references/platform-lifecycle.md): stale async completion, uncertain writes, authoritative catalogs, exclusion policy, locks, settlement, and capacity.
 - [Applications and integrations](skills/unomove-learned/references/applications-integrations.md): authentication recovery, ledger writes, approval invalidation, extraction, snapshot coverage, and operator controls.
+- [Recent session lessons, December 2026](skills/unomove-learned/references/2026-12-lessons.md): budgeted digest packing, newest-first acknowledgment, utility-completion transcripts, bounded stdout waits, gateway-owned catalogs, live build verification.
 - [September survey evidence](skills/unomove-learned/references/2026-09-evidence.md): scope, repository snapshots, provenance, and unverified boundaries.
 
 These are conditional lessons, not additional always-on requirements.
