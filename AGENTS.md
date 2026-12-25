@@ -42,6 +42,7 @@ Use the smallest relevant skill instead of reading the whole rule book:
 |---|---|
 | Interfaces, schemas, units, safety-critical paths, runtime/process behavior, config/defaults, shared logic | `skills/unomove-engineering/SKILL.md` |
 | Any UI/frontend/operator surface work | `skills/unomove-ui/SKILL.md` |
+| UI design review, Apple-style web build, company logo and brand layer | `skills/apple-design/SKILL.md` |
 | Build, deploy, diagnostics, tests, repo hygiene, network, external integrations, security/PII/money | `skills/unomove-delivery/SKILL.md` |
 | Before final answer / "done" | `skills/unomove-review/SKILL.md` |
 | A bug that resembles a previous shipped failure mode | `skills/unomove-anti-patterns/SKILL.md` |

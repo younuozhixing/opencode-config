@@ -1105,6 +1105,11 @@ restraint for glare / outdoor use):
 | `water` | `#9FB1B5` | info / inactive |
 | `cinnabar` | `#A8423A` | **the** accent (朱砂) — one per screen |
 
+Structure, accessibility, and interaction craft for a Unomove screen come from the
+Apple HIG track in `skills/apple-design/SKILL.md`; branded surfaces carry the
+company logo and brand layer in `skills/apple-design/references/unomove-brand.md`.
+The house tokens above still own the surface, accent, and typography.
+
 The generalisable rule: **adopt one named visual design language and
 source its tokens from a single theme module; restraint and negative
 space are deliberate features, not absences. The Unomove house
