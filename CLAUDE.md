@@ -16,6 +16,13 @@ this repo and is loaded on demand through `skills/`.
   neither fits.
 - Default new reusable code to Rust and put shared logic in `unolib`. Python is
   for Python-bound UI, ML/tensor glue, and true one-off scripts.
+- `unomsg-rs` is the only message layer for middleware: message schemas
+  (`.capnp`), message types, topic tables and `services()` live in `unomsg-rs`
+  and every stack consumes them through the `unomsg` client (`unomsg::slam`,
+  `unomsg::sensor`, `unomsg::node`). Never add a second message crate, a copied
+  schema or service table, or a local struct that duplicates a `unomsg` message
+  type — reuse the `unomsg` type. Geometry or algorithm helpers on messages
+  belong in the consuming library (e.g. `slam-core`), not in a message layer.
 - `unodeploy` (`~/unodeploy/bin/unodeploy`) is the company's system build/deploy
   tool and the default compile and deploy path for every repo — never ad-hoc
   cargo/make/rsync deploy steps. `build` compiles; `ship` builds, packages and
