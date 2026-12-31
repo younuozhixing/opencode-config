@@ -30,6 +30,9 @@ this repo and is loaded on demand through `skills/`.
   Python, a monorepo, nested projects) gets a `.unodeploy.json`
   (`build.command` / `build.stages`) instead of bypassing the tool. A node
   whose rollout is its own script runs that script after the tool's build.
+- `unomove` is the GitHub org admin and the account behind the portal's GitHub
+  token. Never offboard, remove, disable, or delete it — not in code, scripts,
+  or the portal.
 - Verify with the strongest practical signal and say what you ran. If the real
   proof needs hardware, fleet access, or a GPU you do not have, say so.
 - No status claim without fresh evidence from a command you just ran. "I could
